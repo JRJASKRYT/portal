@@ -206,6 +206,104 @@
   }
   .equipo { margin: 18px 0 0; color: #8d93ad; font-size: .9rem; }
 
+  /* ---------- PROYECTO FINAL: GALERÍA ---------- */
+  .estado {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 4px 12px;
+    font-family: "Courier New", monospace;
+    font-size: .85rem;
+    font-weight: bold;
+    color: #1a1200;
+    background: var(--moneda);
+  }
+  .sub {
+    margin: 40px 0 12px;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--moneda);
+    scroll-margin-top: 10px;
+  }
+  .accesos { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 0; }
+  .accesos a, .btn-descarga {
+    display: inline-block;
+    padding: 10px 22px;
+    background: var(--sangre);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    border: 2px solid #fff;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .accesos a:hover, .btn-descarga:hover { background: var(--sangre-claro); }
+  .video-caja {
+    border: 3px solid var(--borde);
+    outline: 2px solid var(--sangre);
+    outline-offset: 5px;
+    background: #000;
+    box-shadow: 0 0 40px rgba(200,36,43,.35);
+  }
+  .video-caja video, .video-caja iframe {
+    display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;
+  }
+  .zona { margin: 38px 0 14px; }
+  .zona h3 {
+    margin: 0 0 4px;
+    font-family: "Courier New", monospace;
+    font-size: 1.15rem;
+    color: var(--moneda);
+  }
+  .zona p { margin: 0; color: #b9bed2; max-width: 75ch; }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .galeria figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+  }
+  .galeria button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: zoom-in;
+  }
+  .galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7.5;
+    object-fit: cover;
+    transition: filter .15s;
+  }
+  .galeria button:hover img, .galeria button:focus-visible img { filter: brightness(1.15); }
+  .galeria figcaption { padding: 10px 14px 12px; font-size: .92rem; }
+  dialog#visor {
+    max-width: 94vw;
+    padding: 0;
+    border: 2px solid var(--sangre);
+    background: #000;
+    color: var(--texto);
+  }
+  dialog#visor::backdrop { background: rgba(0,0,0,.85); }
+  dialog#visor img { display: block; max-width: 94vw; max-height: 80vh; margin: 0 auto; }
+  dialog#visor p { margin: 0; padding: 10px 16px; font-size: .95rem; }
+  dialog#visor form { text-align: right; padding: 6px 8px 0; }
+  dialog#visor form button {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    padding: 4px 14px;
+    background: var(--sangre);
+    color: #fff;
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+
   footer { text-align: center; padding: 28px; color: #6f7691; font-family: "Courier New", monospace; }
 
   @media (max-width: 600px) {
@@ -224,7 +322,7 @@
 <header>
   <div class="titulo">
     <span class="pac" aria-hidden="true"></span>
-    <h1>BinarySouls</h1>
+    <h1>TU NOMBRE</h1>
   </div>
   <p>Game Developer · Portal de videojuegos</p>
 
@@ -232,6 +330,7 @@
   <nav>
     <a href="#juego1">Juego 1</a>
     <a href="#juego2">Juego 2: Pac-Man</a>
+    <a href="#proyecto-final">Proyecto final</a>
   </nav>
 </header>
 
@@ -300,7 +399,130 @@
   <p class="equipo">Equipo: Jorge Angel Cores Andrade y Dustin Fernando Vaca Aguilar · Game Development, Unidad 3</p>
 </section>
 
-<footer>© BinarySouls</footer>
+<!-- ===== PROYECTO FINAL ===== -->
+<section id="proyecto-final">
+  <h2>Proyecto final: Ellie contra los zombies</h2>
+  <span class="estado">PROYECTO FINAL · GAME DEVELOPMENT</span>
+  <p class="desc">Juego 3D de supervivencia. Ellie sale de un pueblo seguro, cruza un camino lleno de zombies y llega a una ciudad en ruinas que se puede explorar por dentro.</p>
+
+  <div class="accesos">
+    <a href="#jugar-final">▶ Jugar</a>
+    <a href="#trailer">🎬 Tráiler</a>
+    <a href="gdd/GDD.pdf" download>⬇ Descargar GDD (PDF)</a>
+  </div>
+
+  <!-- 1) VIDEOJUEGO JUGABLE EN EL NAVEGADOR -->
+  <h3 class="sub" id="jugar-final">Jugar</h3>
+  <button class="btn-start" id="start3">START</button>
+  <div class="area-juego" id="area3">Presiona START para jugar</div>
+
+  <div class="info">
+    <div>
+      <h3>Controles</h3>
+      <ul>
+        <li><kbd>E</kbd> abrir puerta (el aviso aparece al acercarte)</li>
+        <!-- AGREGA AQUÍ las demás teclas de tu juego (mover, correr, atacar...) -->
+      </ul>
+    </div>
+    <div>
+      <h3>Objetivo</h3>
+      <p><!-- ESCRIBE AQUÍ el objetivo y cómo se gana o se pierde --></p>
+    </div>
+  </div>
+
+  <!-- 2) TRÁILER INCRUSTADO -->
+  <h3 class="sub" id="trailer">Tráiler</h3>
+  <div class="video-caja">
+    <video controls preload="metadata" poster="imagenes/ciudad-calle.jpg">
+      <source src="trailer/trailer.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video.
+    </video>
+    <!-- Si lo subes a YouTube, borra el <video> de arriba y usa:
+    <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" allowfullscreen></iframe> -->
+  </div>
+
+  <!-- 3) GDD DESCARGABLE -->
+  <h3 class="sub" id="gdd">Game Design Document</h3>
+  <a class="btn-descarga" href="gdd/GDD.pdf" download>⬇ Descargar GDD (PDF)</a>
+
+  <h3 class="sub">Qué se logró</h3>
+  <div class="info">
+    <div>
+      <ul>
+        <li>Aviso en pantalla con la tecla para abrir cada puerta</li>
+        <li>Interiores en las casas del pueblo</li>
+        <li>Más zombies en el camino del pueblo a la ciudad</li>
+        <li>Animales muertos como parte del ambiente</li>
+        <li>Puertas en los edificios de la ciudad</li>
+        <li>Más zombies dentro de la ciudad</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">Capturas del juego</h3>
+  <div class="zona">
+    <h3>1. El pueblo (lugar seguro)</h3>
+    <p>Aquí empieza la aventura. Las casas ahora tienen interior y Ellie puede entrar a explorarlas.</p>
+  </div>
+  <div class="galeria">
+      <figure>
+        <button type="button" data-img="imagenes/pueblo-puerta.jpg" data-cap="Al acercarse a una puerta aparece el aviso [E] Abrir puerta."><img src="imagenes/pueblo-puerta.jpg" alt="Ellie frente a una casa de ladrillo con el aviso Abrir puerta" loading="lazy"></button>
+        <figcaption>Al acercarse a una puerta aparece el aviso [E] Abrir puerta.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-img="imagenes/pueblo-interior.jpg" data-cap="Las casas del pueblo ya tienen interior para explorar."><img src="imagenes/pueblo-interior.jpg" alt="Ellie dentro de una casa del pueblo" loading="lazy"></button>
+        <figcaption>Las casas del pueblo ya tienen interior para explorar.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-img="imagenes/pueblo-animal.jpg" data-cap="Animales muertos en el ambiente del pueblo."><img src="imagenes/pueblo-animal.jpg" alt="Animal muerto dentro de una casa, visto de cerca" loading="lazy"></button>
+        <figcaption>Animales muertos en el ambiente del pueblo.</figcaption>
+      </figure>
+  </div>
+
+  <div class="zona">
+    <h3>2. El camino hacia la ciudad</h3>
+    <p>Entre el pueblo y la ciudad hay más zombies, además de autos abandonados y barricadas.</p>
+  </div>
+  <div class="galeria">
+      <figure>
+        <button type="button" data-img="imagenes/camino-zombies.jpg" data-cap="Grupos de zombies en el camino del pueblo a la ciudad."><img src="imagenes/camino-zombies.jpg" alt="Ellie en el camino rodeada de zombies" loading="lazy"></button>
+        <figcaption>Grupos de zombies en el camino del pueblo a la ciudad.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-img="imagenes/camino-barricadas.jpg" data-cap="Autos abandonados y barricadas hacen más difícil el camino."><img src="imagenes/camino-barricadas.jpg" alt="Ellie junto a un auto abandonado con zombies y barricadas al fondo" loading="lazy"></button>
+        <figcaption>Autos abandonados y barricadas hacen más difícil el camino.</figcaption>
+      </figure>
+  </div>
+
+  <div class="zona">
+    <h3>3. La ciudad</h3>
+    <p>Los edificios ahora tienen puertas y se puede explorar dentro de cada uno. También hay más zombies.</p>
+  </div>
+  <div class="galeria">
+      <figure>
+        <button type="button" data-img="imagenes/ciudad-edificio.jpg" data-cap="Los edificios de la ciudad tienen puertas para entrar."><img src="imagenes/ciudad-edificio.jpg" alt="Ellie frente a un edificio de la ciudad con puerta" loading="lazy"></button>
+        <figcaption>Los edificios de la ciudad tienen puertas para entrar.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-img="imagenes/ciudad-interior.jpg" data-cap="Interior de un edificio de la ciudad."><img src="imagenes/ciudad-interior.jpg" alt="Ellie dentro de un edificio de la ciudad" loading="lazy"></button>
+        <figcaption>Interior de un edificio de la ciudad.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-img="imagenes/ciudad-calle.jpg" data-cap="Las calles de la ciudad en ruinas."><img src="imagenes/ciudad-calle.jpg" alt="Calle de la ciudad en ruinas" loading="lazy"></button>
+        <figcaption>Las calles de la ciudad en ruinas.</figcaption>
+      </figure>
+  </div>
+
+  <p class="equipo">Equipo: Dustin Vaca y Jorge Cores · Game Development, Unidad 4, Proyecto final (Hito 5)</p>
+</section>
+
+<dialog id="visor">
+  <form method="dialog"><button>Cerrar</button></form>
+  <img id="visor-img" alt="">
+  <p id="visor-cap"></p>
+</dialog>
+
+<footer>© TU NOMBRE</footer>
 
 <script>
   /* Al presionar START se crea el iframe con el juego, dentro de la misma página.
@@ -319,9 +541,22 @@
     });
   }
 
+  /* Visor: al hacer clic en una captura se ve más grande */
+  var visor = document.getElementById('visor');
+  document.querySelectorAll('.galeria button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('visor-img').src = b.dataset.img;
+      document.getElementById('visor-img').alt = b.querySelector('img').alt;
+      document.getElementById('visor-cap').textContent = b.dataset.cap;
+      visor.showModal();
+    });
+  });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+
   /* CAMBIA LAS RUTAS por las carpetas donde pusiste cada juego */
   conectarStart('start1', 'area1', 'juego1/index.html');
   conectarStart('start2', 'area2', 'pacman/index.html');
+  conectarStart('start3', 'area3', 'ellie/index.html');
 </script>
 
 </body>
